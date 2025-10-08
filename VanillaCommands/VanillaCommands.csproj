@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\DaemonMC\DaemonMC\DaemonMC.csproj" />
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="xcopy /y &quot;$(TargetDir)$(TargetFileName)&quot; &quot;C:\Users\user\source\repos\DaemonMC\DaemonMC\bin\Debug\net8.0\Plugins&quot;&#xD;&#xA;cd C:\Users\user\source\repos\DaemonMC\DaemonMC\bin\Debug\net8.0&#xD;&#xA;start DaemonMC.exe" />
+  </Target>
+
+</Project>

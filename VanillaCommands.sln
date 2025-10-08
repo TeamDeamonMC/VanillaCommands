@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36221.1 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VanillaCommands", "VanillaCommands\VanillaCommands.csproj", "{0761FD98-A749-4BB6-B320-0D9BF7A76C54}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DaemonMC", "..\DaemonMC\DaemonMC\DaemonMC.csproj", "{254C36A2-6258-29CF-FC62-A1CCD8DBD9ED}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0761FD98-A749-4BB6-B320-0D9BF7A76C54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0761FD98-A749-4BB6-B320-0D9BF7A76C54}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0761FD98-A749-4BB6-B320-0D9BF7A76C54}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0761FD98-A749-4BB6-B320-0D9BF7A76C54}.Release|Any CPU.Build.0 = Release|Any CPU
+		{254C36A2-6258-29CF-FC62-A1CCD8DBD9ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{254C36A2-6258-29CF-FC62-A1CCD8DBD9ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{254C36A2-6258-29CF-FC62-A1CCD8DBD9ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{254C36A2-6258-29CF-FC62-A1CCD8DBD9ED}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5A0AEBB4-7064-4EE8-B32F-4677D9B0C6F4}
+	EndGlobalSection
+EndGlobal
