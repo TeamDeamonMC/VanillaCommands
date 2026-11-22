@@ -1,37 +1,40 @@
-﻿using DaemonMC;
-using VanillaCommands.Parameters;
+﻿using VanillaCommands.Core;
 
 namespace VanillaCommands.Functions
 {
     public class Give
     {
-        public static void Action(CommandAction action)
+        public static void Action(CommandContext ctx, ArgReader args)
         {
-            var targets = PlayerParameter.Get(action, 0);
-            var item = ItemParameter.Get(action, 1);
-            var count = IntParameter.Get(action, 2);
-            var data = IntParameter.Get(action, 3); //is this even still used? legacy item metadata
-            var json = action.Data[4]; //poitless rn
-
-            if (item == null)
-            {
-                return;
-            }
-
-            if (count != 0)
-            {
-                item.Count = (ushort)count;
-            }
+            var targets = args.Players(ctx, "player");
+            var item = args.Item("itemName");
+            int amount = args.HasNext ? args.Int("amount", 1, 32767) : 1;
+            int data = args.HasNext ? args.Int("data", 0, 32767) : 0;
+            bool hasComponents = args.HasNext && args.Rest("components").Length > 0;
 
             foreach (var target in targets)
             {
-                target.Inventory.Add(item);
-            }
+                var stack = item.Clone();
+                stack.Count = (ushort)amount;
+                if (data > 0)
+                {
+                    stack.Aux = data;
+                }
 
-            if (targets.Count() > 0)
-            {
-                action.Player.SendMessage($"Gave {string.Join(", ", targets.Select(i => i.Username))} * {item.Count} to {action.Data[0].ToString()}");
+                bool fits = target.Inventory.Add(stack);
+                int given = amount - (fits ? 0 : stack.Count);
+
+                foreach (var entity in targets)
+                {
+                    entity.Inventory.Add(item);
+                }
+
+                if (hasComponents)
+                {
+                    ctx.Reply("§eItem components (can_place_on, can_destroy, keep_on_death, item_lock) are ignored: DaemonMC has no item component API yet");
+                }
             }
         }
     }
+
 }
